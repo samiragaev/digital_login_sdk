@@ -28,9 +28,11 @@
         <!-- Receives the DigitalLogin redirect (digital_login_sdk). The scheme
              must match the redirectUri passed to DigitalLoginConfig. -->
         <activity
-            android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+            android:name="io.github.samiragaev.digital_login_sdk.DigitalLoginRedirectActivity"
             android:exported="true"
-            android:taskAffinity="">
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter android:label="digital_login_sdk">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

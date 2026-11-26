@@ -56,9 +56,11 @@ In `android/app/src/main/AndroidManifest.xml`, add this activity inside
 
 ```xml
 <activity
-    android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+    android:name="io.github.samiragaev.digital_login_sdk.DigitalLoginRedirectActivity"
     android:exported="true"
-    android:taskAffinity="">
+    android:launchMode="singleTask"
+    android:taskAffinity=""
+    android:theme="@android:style/Theme.Translucent.NoTitleBar">
     <intent-filter android:label="digital_login_sdk">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />

@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/secure_random.dart';
-import '../data/datasources/ios_web_auth_data_source.dart';
-import '../data/datasources/web_auth_data_source.dart';
+import '../data/datasources/native_web_auth_data_source.dart';
 import '../data/repositories/authorization_repository_impl.dart';
 import '../data/services/authorization_request_builder.dart';
 import '../data/services/authorization_response_parser.dart';
@@ -35,7 +34,7 @@ final class DigitalLogin {
     return DigitalLogin.withRepository(
       config,
       AuthorizationRepositoryImpl(
-        webAuth: _platformDataSource(),
+        webAuth: const NativeWebAuthDataSource(),
         requestBuilder: AuthorizationRequestBuilder(
           random: random,
           pkce: PkceGenerator(random),
@@ -55,11 +54,6 @@ final class DigitalLogin {
 
   final AuthorizeUseCase _authorize;
   bool _isAuthorizing = false;
-
-  static WebAuthDataSource _platformDataSource() =>
-      defaultTargetPlatform == TargetPlatform.iOS
-      ? const IosWebAuthDataSource()
-      : const FlutterWebAuth2DataSource();
 
   /// Whether [authorize] is currently running.
   bool get isAuthorizing => _isAuthorizing;

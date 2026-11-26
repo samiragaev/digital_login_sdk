@@ -4,15 +4,11 @@ import 'package:meta/meta.dart';
 import '../../domain/exceptions/digital_login_exception.dart';
 import 'web_auth_data_source.dart';
 
-/// iOS [WebAuthDataSource] backed by the SDK's own native plugin.
-///
-/// Besides redirects inside `ASWebAuthenticationSession`, it also accepts the
-/// redirect URI when another app (for example mygov) opens it, which
-/// `ASWebAuthenticationSession` alone never sees.
+/// [WebAuthDataSource] backed by the SDK's own native plugin.
 @internal
-final class IosWebAuthDataSource implements WebAuthDataSource {
+final class NativeWebAuthDataSource implements WebAuthDataSource {
   /// Creates the data source.
-  const IosWebAuthDataSource({
+  const NativeWebAuthDataSource({
     MethodChannel channel = const MethodChannel('digital_login_sdk'),
   }) : _channel = channel;
 
@@ -49,7 +45,7 @@ final class IosWebAuthDataSource implements WebAuthDataSource {
     } on MissingPluginException {
       throw const DigitalLoginPlatformException(
         code: 'UNSUPPORTED_PLATFORM',
-        message: 'The digital_login_sdk iOS plugin is not registered.',
+        message: 'DigitalLogin is not supported on this platform.',
       );
     }
   }

@@ -1,12 +1,12 @@
 import 'package:digital_login_sdk/digital_login_sdk.dart';
-import 'package:digital_login_sdk/src/data/datasources/ios_web_auth_data_source.dart';
+import 'package:digital_login_sdk/src/data/datasources/native_web_auth_data_source.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('digital_login_sdk');
-  const dataSource = IosWebAuthDataSource();
+  const dataSource = NativeWebAuthDataSource();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

@@ -3,7 +3,7 @@ description: >-
   Unofficial Flutter SDK for Azerbaijan DigitalLogin (login.gov.az).
   Secure OAuth 2.0 authorization code flow with state validation and
   optional PKCE in a single call.
-version: 0.2.2
+version: 0.3.0
 repository: https://github.com/samiragaev/digital_login_sdk
 issue_tracker: https://github.com/samiragaev/digital_login_sdk/issues
 documentation: https://github.com/samiragaev/digital_login_sdk#readme
@@ -30,7 +30,6 @@ dependencies:
   crypto: ^3.0.6
   flutter:
     sdk: flutter
-  flutter_web_auth_2: ^5.1.0
   meta: ^1.15.0
 
 dev_dependencies:
@@ -41,5 +40,8 @@ dev_dependencies:
 flutter:
   plugin:
     platforms:
+      android:
+        package: io.github.samiragaev.digital_login_sdk
+        pluginClass: DigitalLoginSdkPlugin
       ios:
         pluginClass: DigitalLoginSdkPlugin

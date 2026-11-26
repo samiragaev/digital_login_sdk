@@ -1,3 +1,16 @@
+## 0.3.0
+
+- **Fix (Android):** the DigitalLogin page no longer stays blank until the
+  user reloads it. Android now opens the page in a plain Custom Tab through
+  the SDK's own native plugin instead of `flutter_web_auth_2`, which used
+  Chrome Auth Tabs even on browsers that do not support them.
+- Redirects from the mygov app are still caught on Android.
+- **Breaking (Android):** replace `com.linusu.flutter_web_auth_2.CallbackActivity`
+  in `AndroidManifest.xml` with
+  `io.github.samiragaev.digital_login_sdk.DigitalLoginRedirectActivity`
+  (see step 3 of the README).
+- Removed the `flutter_web_auth_2` dependency.
+
 ## 0.2.2
 
 - Added a banner and screenshots to the README and pub.dev.
