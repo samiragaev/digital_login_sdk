@@ -1,4 +1,6 @@
 import 'package:digital_login_sdk/digital_login_sdk.dart';
+// material_ui needs Flutter 3.47+; this package still supports Flutter 3.44.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 // Pass your own values, e.g.

@@ -10,10 +10,9 @@ import 'pkce_generator.dart';
 final class AuthorizationRequestBuilder {
   /// Creates a builder.
   const AuthorizationRequestBuilder({
-    required SecureRandomGenerator random,
-    required PkceGenerator pkce,
-  }) : _random = random,
-       _pkce = pkce;
+    required this._random,
+    required this._pkce,
+  });
 
   final SecureRandomGenerator _random;
   final PkceGenerator _pkce;

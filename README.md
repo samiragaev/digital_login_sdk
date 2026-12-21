@@ -24,7 +24,7 @@ Supports browser sign-in and the **mygov app**.
 
 | | Minimum |
 |---|---|
-| Flutter | 3.38 |
+| Flutter | 3.44 |
 | Android | API 24 |
 | iOS | 13.0 |
 

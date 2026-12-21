@@ -1,3 +1,13 @@
+## 0.3.1
+
+- Migrates the Android plugin to built-in Kotlin, so apps on Android Gradle
+  Plugin 9 build without the "plugins that apply KGP" warning, and keep
+  building in future Flutter versions. Apps on AGP 8 keep working.
+- Updates the minimum supported SDK version to Flutter 3.44/Dart 3.12.
+- Builds Android code with Java 17.
+- Tested with Flutter 3.50.
+- The published package no longer contains Android build outputs.
+
 ## 0.3.0
 
 - **Fix (Android):** the DigitalLogin page no longer stays blank until the

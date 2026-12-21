@@ -9,8 +9,8 @@ import 'web_auth_data_source.dart';
 final class NativeWebAuthDataSource implements WebAuthDataSource {
   /// Creates the data source.
   const NativeWebAuthDataSource({
-    MethodChannel channel = const MethodChannel('digital_login_sdk'),
-  }) : _channel = channel;
+    this._channel = const MethodChannel('digital_login_sdk'),
+  });
 
   final MethodChannel _channel;
 

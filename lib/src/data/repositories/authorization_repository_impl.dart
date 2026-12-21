@@ -13,12 +13,10 @@ import '../services/authorization_response_parser.dart';
 final class AuthorizationRepositoryImpl implements AuthorizationRepository {
   /// Creates the repository.
   const AuthorizationRepositoryImpl({
-    required WebAuthDataSource webAuth,
-    required AuthorizationRequestBuilder requestBuilder,
-    required AuthorizationResponseParser responseParser,
-  }) : _webAuth = webAuth,
-       _requestBuilder = requestBuilder,
-       _responseParser = responseParser;
+    required this._webAuth,
+    required this._requestBuilder,
+    required this._responseParser,
+  });
 
   final WebAuthDataSource _webAuth;
   final AuthorizationRequestBuilder _requestBuilder;
